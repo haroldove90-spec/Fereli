@@ -61,10 +61,10 @@ export const ConfigEmployeesModule: React.FC = () => {
   return (
     <div className="space-y-6 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-900 p-5 rounded-2xl border border-slate-800">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#111113] p-5 rounded-2xl border border-[#222224]">
         <div>
           <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <UserCog className="w-6 h-6 text-blue-400" />
+            <UserCog className="w-6 h-6 text-red-500" />
             <span>Configuración y Control de Empleados</span>
           </h2>
           <p className="text-xs text-slate-400 mt-1">
@@ -73,12 +73,12 @@ export const ConfigEmployeesModule: React.FC = () => {
         </div>
 
         {/* Tab switcher */}
-        <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <div className="flex bg-[#0A0A0B] p-1 rounded-xl border border-[#222224]">
           <button
             onClick={() => setActiveTab('usuarios')}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               activeTab === 'usuarios'
-                ? 'bg-blue-600 text-white shadow-md'
+                ? 'bg-red-600 text-white shadow-md shadow-red-600/30'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -88,7 +88,7 @@ export const ConfigEmployeesModule: React.FC = () => {
             onClick={() => setActiveTab('bitacora')}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
               activeTab === 'bitacora'
-                ? 'bg-blue-600 text-white shadow-md'
+                ? 'bg-red-600 text-white shadow-md shadow-red-600/30'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -107,7 +107,7 @@ export const ConfigEmployeesModule: React.FC = () => {
             {users.map((user) => (
               <div
                 key={user.id}
-                className="bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-4 flex flex-col justify-between shadow-lg"
+                className="bg-[#111113] border border-[#222224] p-5 rounded-2xl space-y-4 flex flex-col justify-between shadow-lg"
               >
                 <div>
                   <div className="flex justify-between items-start mb-2">
@@ -119,7 +119,7 @@ export const ConfigEmployeesModule: React.FC = () => {
                       className={`px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${
                         user.role === 'admin'
                           ? 'bg-amber-950 text-amber-400 border border-amber-800'
-                          : 'bg-blue-950 text-blue-400 border border-blue-800'
+                          : 'bg-red-950/60 text-red-400 border border-red-800/80'
                       }`}
                     >
                       {user.role}
@@ -127,10 +127,10 @@ export const ConfigEmployeesModule: React.FC = () => {
                   </div>
 
                   {/* PIN Control Box */}
-                  <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 my-3">
+                  <div className="bg-[#0A0A0B] p-3 rounded-xl border border-[#222224] my-3">
                     <div className="flex justify-between items-center text-xs">
                       <span className="text-slate-400 flex items-center gap-1">
-                        <KeyRound className="w-3.5 h-3.5 text-blue-400" /> Clave PIN:
+                        <KeyRound className="w-3.5 h-3.5 text-red-400" /> Clave PIN:
                       </span>
                       {editingPinUserId === user.id ? (
                         <div className="flex items-center gap-1">
@@ -140,7 +140,7 @@ export const ConfigEmployeesModule: React.FC = () => {
                             value={newPinInput}
                             onChange={(e) => setNewPinInput(e.target.value)}
                             placeholder="Nuevo PIN"
-                            className="w-20 px-2 py-1 bg-slate-900 border border-slate-700 rounded text-white text-xs font-mono font-bold"
+                            className="w-20 px-2 py-1 bg-[#111113] border border-[#222224] rounded text-white text-xs font-mono font-bold"
                           />
                           <button
                             onClick={() => handleSavePin(user.id)}
@@ -159,7 +159,7 @@ export const ConfigEmployeesModule: React.FC = () => {
                               setEditingPinUserId(user.id);
                               setNewPinInput(user.pin);
                             }}
-                            className="text-[10px] text-blue-400 hover:underline"
+                            className="text-[10px] text-red-400 hover:underline"
                           >
                             Cambiar
                           </button>
@@ -169,41 +169,41 @@ export const ConfigEmployeesModule: React.FC = () => {
                   </div>
 
                   {/* Permissions Toggle Matrix */}
-                  <div className="space-y-2 pt-2 border-t border-slate-800">
+                  <div className="space-y-2 pt-2 border-t border-[#222224]">
                     <p className="text-[11px] font-bold text-slate-400 uppercase">
                       Permisos Operativos
                     </p>
 
-                    <label className="flex items-center justify-between p-2 rounded-lg bg-slate-950/60 hover:bg-slate-950 text-xs cursor-pointer">
+                    <label className="flex items-center justify-between p-2 rounded-lg bg-[#0A0A0B]/60 hover:bg-[#0A0A0B] text-xs cursor-pointer border border-[#222224]/50">
                       <span className="text-slate-300">Aplicar Descuentos</span>
                       <input
                         type="checkbox"
                         disabled={user.role === 'admin'}
                         checked={user.permissions.allowDiscounts}
                         onChange={() => handleTogglePermission(user, 'allowDiscounts')}
-                        className="w-4 h-4 rounded accent-blue-600"
+                        className="w-4 h-4 rounded accent-red-600"
                       />
                     </label>
 
-                    <label className="flex items-center justify-between p-2 rounded-lg bg-slate-950/60 hover:bg-slate-950 text-xs cursor-pointer">
+                    <label className="flex items-center justify-between p-2 rounded-lg bg-[#0A0A0B]/60 hover:bg-[#0A0A0B] text-xs cursor-pointer border border-[#222224]/50">
                       <span className="text-slate-300">Cancelar Ventas</span>
                       <input
                         type="checkbox"
                         disabled={user.role === 'admin'}
                         checked={user.permissions.allowCancelSale}
                         onChange={() => handleTogglePermission(user, 'allowCancelSale')}
-                        className="w-4 h-4 rounded accent-blue-600"
+                        className="w-4 h-4 rounded accent-red-600"
                       />
                     </label>
 
-                    <label className="flex items-center justify-between p-2 rounded-lg bg-slate-950/60 hover:bg-slate-950 text-xs cursor-pointer">
+                    <label className="flex items-center justify-between p-2 rounded-lg bg-[#0A0A0B]/60 hover:bg-[#0A0A0B] text-xs cursor-pointer border border-[#222224]/50">
                       <span className="text-slate-300">Ajustar Inventario</span>
                       <input
                         type="checkbox"
                         disabled={user.role === 'admin'}
                         checked={user.permissions.allowStockAdjustment}
                         onChange={() => handleTogglePermission(user, 'allowStockAdjustment')}
-                        className="w-4 h-4 rounded accent-blue-600"
+                        className="w-4 h-4 rounded accent-red-600"
                       />
                     </label>
                   </div>
@@ -212,10 +212,10 @@ export const ConfigEmployeesModule: React.FC = () => {
             ))}
           </div>
 
-          <div className="pt-6 border-t border-slate-800 flex justify-end">
+          <div className="pt-6 border-t border-[#222224] flex justify-end">
             <button
               onClick={resetToDefaults}
-              className="px-4 py-2.5 bg-slate-900 hover:bg-red-950 border border-slate-800 hover:border-red-800/50 text-slate-400 hover:text-red-400 font-semibold rounded-xl text-xs flex items-center gap-2 transition-colors"
+              className="px-4 py-2.5 bg-[#111113] hover:bg-red-950 border border-[#222224] hover:border-red-800/50 text-slate-400 hover:text-red-400 font-semibold rounded-xl text-xs flex items-center gap-2 transition-colors"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Restablecer Datos Demo de Fábrica</span>
@@ -232,14 +232,14 @@ export const ConfigEmployeesModule: React.FC = () => {
               value={logSearch}
               onChange={(e) => setLogSearch(e.target.value)}
               placeholder="Filtrar bitácora por empleado, acción o módulo..."
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+              className="w-full pl-10 pr-4 py-2.5 bg-[#111113] border border-[#222224] rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-red-500"
             />
           </div>
 
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+          <div className="bg-[#111113] border border-[#222224] rounded-2xl overflow-hidden shadow-xl">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-950 text-slate-400 font-bold uppercase tracking-wider border-b border-slate-800">
+                <thead className="bg-[#0A0A0B] text-slate-400 font-bold uppercase tracking-wider border-b border-[#222224]">
                   <tr>
                     <th className="p-4">Fecha y Hora</th>
                     <th className="p-4">Usuario</th>
@@ -248,16 +248,16 @@ export const ConfigEmployeesModule: React.FC = () => {
                     <th className="p-4">Detalles</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800 text-slate-300">
+                <tbody className="divide-y divide-[#222224] text-slate-300">
                   {filteredLogs.map((log) => (
-                    <tr key={log.id} className="hover:bg-slate-800/40 transition-colors">
+                    <tr key={log.id} className="hover:bg-[#1A1A1C]/60 transition-colors">
                       <td className="p-4 font-mono text-[11px] text-slate-400 whitespace-nowrap">
                         {new Date(log.timestamp).toLocaleDateString()}{' '}
                         {new Date(log.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </td>
                       <td className="p-4 font-bold text-white">{log.userName}</td>
                       <td className="p-4">
-                        <span className="bg-slate-950 text-blue-400 px-2 py-0.5 rounded border border-slate-800 text-[10px] font-semibold">
+                        <span className="bg-[#0A0A0B] text-red-400 px-2 py-0.5 rounded border border-[#222224] text-[10px] font-semibold">
                           {log.module}
                         </span>
                       </td>

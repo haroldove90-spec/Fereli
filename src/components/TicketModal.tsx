@@ -16,18 +16,18 @@ export const TicketModal: React.FC<TicketModalProps> = ({ sale, payment, onClose
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200">
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div className="bg-[#111113] border border-[#222224] rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200">
         
         {/* Header */}
-        <div className="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+        <div className="p-4 bg-[#0A0A0B] border-b border-[#222224] flex items-center justify-between">
           <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
             <CheckCircle className="w-5 h-5" />
             <span>Comprobante Generado</span>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg transition-colors"
+            className="p-1.5 text-slate-400 hover:text-white bg-[#1A1A1C] hover:bg-[#222224] rounded-lg transition-colors border border-[#222224]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -148,17 +148,17 @@ export const TicketModal: React.FC<TicketModalProps> = ({ sale, payment, onClose
         </div>
 
         {/* Action Buttons */}
-        <div className="p-4 bg-slate-950 border-t border-slate-800 flex gap-3">
+        <div className="p-4 bg-[#0A0A0B] border-t border-[#222224] flex gap-3">
           <button
             onClick={handlePrint}
-            className="flex-1 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl text-xs flex items-center justify-center gap-2 transition-colors shadow-lg shadow-blue-600/30"
+            className="flex-1 py-2.5 bg-red-600 hover:bg-red-500 text-white font-semibold rounded-xl text-xs flex items-center justify-center gap-2 transition-colors shadow-lg shadow-red-600/30"
           >
             <Printer className="w-4 h-4" />
             <span>Imprimir Ticket</span>
           </button>
           <button
             onClick={onClose}
-            className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium rounded-xl text-xs transition-colors"
+            className="px-4 py-2.5 bg-[#1A1A1C] hover:bg-[#222224] text-slate-300 font-medium rounded-xl text-xs transition-colors border border-[#222224]"
           >
             Cerrar
           </button>

@@ -171,10 +171,10 @@ export const InventoryMgmtModule: React.FC = () => {
   return (
     <div className="space-y-6 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-900 p-5 rounded-2xl border border-slate-800">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#111113] p-5 rounded-2xl border border-[#222224]">
         <div>
           <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <Package className="w-6 h-6 text-blue-400" />
+            <Package className="w-6 h-6 text-red-500" />
             <span>Gestión Avanzada de Inventario</span>
           </h2>
           <p className="text-xs text-slate-400 mt-1">
@@ -184,7 +184,7 @@ export const InventoryMgmtModule: React.FC = () => {
 
         <button
           onClick={() => handleOpenProductModal()}
-          className="px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl text-xs flex items-center gap-2 transition-all shadow-lg shadow-blue-600/30"
+          className="px-4 py-2.5 bg-red-600 hover:bg-red-500 text-white font-semibold rounded-xl text-xs flex items-center gap-2 transition-all shadow-lg shadow-red-600/30"
         >
           <Plus className="w-4 h-4" />
           <span>Alta de Producto / Servicio</span>
@@ -200,15 +200,15 @@ export const InventoryMgmtModule: React.FC = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Buscar por nombre, SKU, marca o compatibilidad..."
-            className="w-full pl-10 pr-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+            className="w-full pl-10 pr-4 py-2.5 bg-[#111113] border border-[#222224] rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-red-500"
           />
         </div>
 
-        <div className="flex bg-slate-900 p-1 rounded-xl border border-slate-800 w-full md:w-auto justify-center">
+        <div className="flex bg-[#111113] p-1 rounded-xl border border-[#222224] w-full md:w-auto justify-center">
           <button
             onClick={() => setFilterCategory('all')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
-              filterCategory === 'all' ? 'bg-blue-600 text-white' : 'text-slate-400'
+              filterCategory === 'all' ? 'bg-red-600 text-white' : 'text-slate-400'
             }`}
           >
             Todos ({products.length})
@@ -216,7 +216,7 @@ export const InventoryMgmtModule: React.FC = () => {
           <button
             onClick={() => setFilterCategory('refaccion')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
-              filterCategory === 'refaccion' ? 'bg-blue-600 text-white' : 'text-slate-400'
+              filterCategory === 'refaccion' ? 'bg-red-600 text-white' : 'text-slate-400'
             }`}
           >
             Refacciones
@@ -224,7 +224,7 @@ export const InventoryMgmtModule: React.FC = () => {
           <button
             onClick={() => setFilterCategory('servicio')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
-              filterCategory === 'servicio' ? 'bg-blue-600 text-white' : 'text-slate-400'
+              filterCategory === 'servicio' ? 'bg-red-600 text-white' : 'text-slate-400'
             }`}
           >
             Servicios
@@ -233,10 +233,10 @@ export const InventoryMgmtModule: React.FC = () => {
       </div>
 
       {/* Products Table */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+      <div className="bg-[#111113] border border-[#222224] rounded-2xl overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-950 text-slate-400 font-bold uppercase tracking-wider border-b border-slate-800">
+            <thead className="bg-[#0A0A0B] text-slate-400 font-bold uppercase tracking-wider border-b border-[#222224]">
               <tr>
                 <th className="p-4">SKU / Producto</th>
                 <th className="p-4">Categoría</th>
@@ -247,15 +247,15 @@ export const InventoryMgmtModule: React.FC = () => {
                 <th className="p-4 text-right">Acciones</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800 text-slate-300">
+            <tbody className="divide-y divide-[#222224] text-slate-300">
               {filteredProducts.map((prod) => {
                 const isLowStock = prod.category === 'refaccion' && prod.stock <= prod.minStock;
                 return (
-                  <tr key={prod.id} className="hover:bg-slate-800/40 transition-colors">
+                  <tr key={prod.id} className="hover:bg-[#1A1A1C] transition-colors">
                     <td className="p-4">
                       <p className="font-bold text-white text-sm">{prod.name}</p>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <span className="font-mono text-[10px] text-blue-400 bg-blue-950/60 px-2 py-0.5 rounded border border-blue-800/50">
+                        <span className="font-mono text-[10px] text-red-400 bg-red-950/60 px-2 py-0.5 rounded border border-red-800/50">
                           {prod.sku}
                         </span>
                         {prod.brand && (
@@ -334,14 +334,14 @@ export const InventoryMgmtModule: React.FC = () => {
                         <button
                           onClick={() => handleOpenProductModal(prod)}
                           title="Editar Ficha"
-                          className="p-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg transition-colors"
+                          className="p-1.5 bg-[#1A1A1C] hover:bg-[#222225] text-slate-300 rounded-lg transition-colors border border-[#222224]"
                         >
                           <Edit2 className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => deleteProduct(prod.id)}
                           title="Eliminar"
-                          className="p-1.5 bg-slate-800 hover:bg-red-900/50 text-slate-400 hover:text-red-400 rounded-lg transition-colors"
+                          className="p-1.5 bg-[#1A1A1C] hover:bg-red-900/50 text-slate-400 hover:text-red-400 rounded-lg transition-colors border border-[#222224]"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -357,9 +357,9 @@ export const InventoryMgmtModule: React.FC = () => {
 
       {/* CREATE / EDIT PRODUCT MODAL */}
       {isProductModalOpen && (
-        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-lg p-6 shadow-2xl space-y-4">
-            <div className="flex justify-between items-center pb-3 border-b border-slate-800">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-[#111113] border border-[#222224] rounded-2xl w-full max-w-lg p-6 shadow-2xl space-y-4">
+            <div className="flex justify-between items-center pb-3 border-b border-[#222224]">
               <h3 className="text-base font-bold text-white">
                 {editingProduct ? 'Editar Producto / Servicio' : 'Nuevo Producto o Servicio'}
               </h3>
@@ -380,7 +380,7 @@ export const InventoryMgmtModule: React.FC = () => {
                     required
                     value={formData.sku}
                     onChange={(e) => setFormData({ ...formData, sku: e.target.value })}
-                    className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-mono"
+                    className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white font-mono"
                   />
                 </div>
                 <div>
@@ -390,7 +390,7 @@ export const InventoryMgmtModule: React.FC = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, category: e.target.value as CategoryType })
                     }
-                    className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white"
+                    className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white"
                   >
                     <option value="refaccion">Refacción / Refaccionamiento</option>
                     <option value="servicio">Servicio / Mano de Obra</option>
@@ -406,7 +406,7 @@ export const InventoryMgmtModule: React.FC = () => {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Ej: Aceite Sintético 5W-30 Mobil 1L"
-                  className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white"
+                  className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white"
                 />
               </div>
 
@@ -419,7 +419,7 @@ export const InventoryMgmtModule: React.FC = () => {
                     min={0}
                     value={formData.price}
                     onChange={(e) => setFormData({ ...formData, price: Number(e.target.value) })}
-                    className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold"
+                    className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white font-bold"
                   />
                 </div>
                 <div>
@@ -430,7 +430,7 @@ export const InventoryMgmtModule: React.FC = () => {
                     min={0}
                     value={formData.cost}
                     onChange={(e) => setFormData({ ...formData, cost: Number(e.target.value) })}
-                    className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white"
+                    className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white"
                   />
                 </div>
               </div>
@@ -445,7 +445,7 @@ export const InventoryMgmtModule: React.FC = () => {
                       min={0}
                       value={formData.stock}
                       onChange={(e) => setFormData({ ...formData, stock: Number(e.target.value) })}
-                      className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white"
+                      className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white"
                     />
                   </div>
                   <div>
@@ -458,7 +458,7 @@ export const InventoryMgmtModule: React.FC = () => {
                       onChange={(e) =>
                         setFormData({ ...formData, minStock: Number(e.target.value) })
                       }
-                      className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white text-red-400 font-bold"
+                      className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white text-red-400 font-bold"
                     />
                   </div>
                   <div>
@@ -468,7 +468,7 @@ export const InventoryMgmtModule: React.FC = () => {
                       value={formData.brand}
                       onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
                       placeholder="Ej: Mobil"
-                      className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white"
+                      className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white"
                     />
                   </div>
                 </div>
@@ -483,21 +483,21 @@ export const InventoryMgmtModule: React.FC = () => {
                   value={formData.compatibilities}
                   onChange={(e) => setFormData({ ...formData, compatibilities: e.target.value })}
                   placeholder="Nissan Versa 2012-2022, Nissan March, Toyota Corolla"
-                  className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white"
+                  className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white"
                 />
               </div>
 
-              <div className="flex gap-2 pt-3 border-t border-slate-800">
+              <div className="flex gap-2 pt-3 border-t border-[#222224]">
                 <button
                   type="button"
                   onClick={() => setIsProductModalOpen(false)}
-                  className="flex-1 py-2.5 bg-slate-800 text-slate-300 font-semibold rounded-xl"
+                  className="flex-1 py-2.5 bg-[#1A1A1C] hover:bg-[#222225] text-slate-300 font-semibold rounded-xl border border-[#222224]"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl shadow-lg shadow-blue-600/30"
+                  className="flex-1 py-2.5 bg-red-600 hover:bg-red-500 text-white font-semibold rounded-xl shadow-lg shadow-red-600/30"
                 >
                   Guardar
                 </button>
@@ -509,9 +509,9 @@ export const InventoryMgmtModule: React.FC = () => {
 
       {/* REGISTER PURCHASE / ENTRADAS MODAL */}
       {isPurchaseModalOpen && selectedProductForPurchase && (
-        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
-            <div className="flex justify-between items-center pb-3 border-b border-slate-800">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-[#111113] border border-[#222224] rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+            <div className="flex justify-between items-center pb-3 border-b border-[#222224]">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <PlusCircle className="w-5 h-5 text-emerald-400" />
                 <span>Entrada por Compra a Proveedor</span>
@@ -524,7 +524,7 @@ export const InventoryMgmtModule: React.FC = () => {
               </button>
             </div>
 
-            <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs">
+            <div className="bg-[#0A0A0B] p-3 rounded-xl border border-[#222224] text-xs">
               <p className="font-bold text-white">{selectedProductForPurchase.name}</p>
               <p className="text-slate-400 text-[11px] mt-0.5">
                 Stock actual: <span className="text-white font-bold">{selectedProductForPurchase.stock} un.</span>
@@ -540,7 +540,7 @@ export const InventoryMgmtModule: React.FC = () => {
                   required
                   value={purchaseQuantity}
                   onChange={(e) => setPurchaseQuantity(Number(e.target.value))}
-                  className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold text-base"
+                  className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white font-bold text-base"
                 />
               </div>
 
@@ -552,7 +552,7 @@ export const InventoryMgmtModule: React.FC = () => {
                   required
                   value={purchaseCost}
                   onChange={(e) => setPurchaseCost(Number(e.target.value))}
-                  className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-mono"
+                  className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white font-mono"
                 />
               </div>
 
@@ -560,7 +560,7 @@ export const InventoryMgmtModule: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsPurchaseModalOpen(false)}
-                  className="flex-1 py-2.5 bg-slate-800 text-slate-300 font-semibold rounded-xl"
+                  className="flex-1 py-2.5 bg-[#1A1A1C] hover:bg-[#222225] text-slate-300 font-semibold rounded-xl border border-[#222224]"
                 >
                   Cancelar
                 </button>
@@ -578,9 +578,9 @@ export const InventoryMgmtModule: React.FC = () => {
 
       {/* ADJUST STOCK MODAL */}
       {isAdjustModalOpen && selectedProductForAdjust && (
-        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
-            <div className="flex justify-between items-center pb-3 border-b border-slate-800">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-[#111113] border border-[#222224] rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+            <div className="flex justify-between items-center pb-3 border-b border-[#222224]">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <SlidersHorizontal className="w-5 h-5 text-amber-400" />
                 <span>Ajuste Manual de Inventario</span>
@@ -593,7 +593,7 @@ export const InventoryMgmtModule: React.FC = () => {
               </button>
             </div>
 
-            <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs">
+            <div className="bg-[#0A0A0B] p-3 rounded-xl border border-[#222224] text-xs">
               <p className="font-bold text-white">{selectedProductForAdjust.name}</p>
               <p className="text-slate-400 text-[11px] mt-0.5">
                 Stock anterior: <span className="text-amber-400 font-bold">{selectedProductForAdjust.stock} un.</span>
@@ -609,7 +609,7 @@ export const InventoryMgmtModule: React.FC = () => {
                   required
                   value={adjustNewStock}
                   onChange={(e) => setAdjustNewStock(Number(e.target.value))}
-                  className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold text-base"
+                  className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white font-bold text-base"
                 />
               </div>
 
@@ -618,7 +618,7 @@ export const InventoryMgmtModule: React.FC = () => {
                 <select
                   value={adjustReason}
                   onChange={(e) => setAdjustReason(e.target.value)}
-                  className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white"
+                  className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white"
                 >
                   <option value="Merma por daño o ruptura">Merma por daño o ruptura</option>
                   <option value="Garantía de cliente sustituida">Garantía de cliente sustituida</option>
@@ -631,7 +631,7 @@ export const InventoryMgmtModule: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsAdjustModalOpen(false)}
-                  className="flex-1 py-2.5 bg-slate-800 text-slate-300 font-semibold rounded-xl"
+                  className="flex-1 py-2.5 bg-[#1A1A1C] hover:bg-[#222225] text-slate-300 font-semibold rounded-xl border border-[#222224]"
                 >
                   Cancelar
                 </button>

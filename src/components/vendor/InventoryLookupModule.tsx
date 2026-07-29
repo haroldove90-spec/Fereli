@@ -27,9 +27,9 @@ export const InventoryLookupModule: React.FC = () => {
   return (
     <div className="space-y-6 pb-12">
       {/* Header */}
-      <div className="bg-slate-900 p-5 rounded-2xl border border-slate-800">
+      <div className="bg-[#111113] p-5 rounded-2xl border border-[#222224]">
         <h2 className="text-xl font-bold text-white flex items-center gap-2">
-          <Search className="w-6 h-6 text-blue-400" />
+          <Search className="w-6 h-6 text-red-500" />
           <span>Consulta de Inventario y Compatibilidad</span>
         </h2>
         <p className="text-xs text-slate-400 mt-1">
@@ -46,14 +46,14 @@ export const InventoryLookupModule: React.FC = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Escriba modelo de auto (ej. Nissan Versa, Jetta, Aveo) o nombre de refacción..."
-            className="w-full pl-10 pr-4 py-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+            className="w-full pl-10 pr-4 py-3 bg-[#111113] border border-[#222224] rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-red-500"
           />
         </div>
 
         <select
           value={selectedBrandFilter}
           onChange={(e) => setSelectedBrandFilter(e.target.value)}
-          className="p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white font-medium"
+          className="p-3 bg-[#111113] border border-[#222224] rounded-xl text-xs text-white font-medium"
         >
           <option value="all">Todas las Marcas de Refacciones</option>
           {brandsList.map((brand, idx) => (
@@ -75,19 +75,19 @@ export const InventoryLookupModule: React.FC = () => {
               key={product.id}
               className={`p-5 rounded-2xl border transition-all flex flex-col justify-between ${
                 isOut
-                  ? 'bg-slate-950/60 border-slate-800 opacity-60'
+                  ? 'bg-[#0A0A0B]/60 border-[#222224] opacity-60'
                   : isLow
-                  ? 'bg-slate-900 border-red-800/40'
-                  : 'bg-slate-900 border-slate-800'
+                  ? 'bg-[#111113] border-red-800/40'
+                  : 'bg-[#111113] border-[#222224]'
               }`}
             >
               <div>
                 <div className="flex justify-between items-start mb-2">
-                  <span className="font-mono text-[10px] text-blue-400 bg-blue-950/80 px-2 py-0.5 rounded border border-blue-800/50">
+                  <span className="font-mono text-[10px] text-red-400 bg-red-950/60 px-2 py-0.5 rounded border border-red-800/50">
                     {product.sku}
                   </span>
                   {product.brand && (
-                    <span className="text-[10px] bg-slate-800 text-slate-300 font-bold px-2 py-0.5 rounded">
+                    <span className="text-[10px] bg-[#1A1A1C] text-slate-300 font-bold px-2 py-0.5 rounded border border-[#222224]">
                       {product.brand}
                     </span>
                   )}
@@ -96,15 +96,15 @@ export const InventoryLookupModule: React.FC = () => {
                 <h3 className="font-bold text-white text-sm line-clamp-2">{product.name}</h3>
 
                 {/* Compatibility tags */}
-                <div className="mt-3 bg-slate-950 p-3 rounded-xl border border-slate-800/80">
+                <div className="mt-3 bg-[#0A0A0B] p-3 rounded-xl border border-[#222224]">
                   <p className="text-[10px] font-bold text-slate-400 uppercase flex items-center gap-1 mb-1.5">
-                    <Car className="w-3.5 h-3.5 text-blue-400" /> Compatibilidad Garantizada:
+                    <Car className="w-3.5 h-3.5 text-red-400" /> Compatibilidad Garantizada:
                   </p>
                   <div className="flex flex-wrap gap-1">
                     {product.compatibilities.map((comp, idx) => (
                       <span
                         key={idx}
-                        className="text-[10px] bg-slate-900 text-slate-300 px-2 py-0.5 rounded-md border border-slate-800"
+                        className="text-[10px] bg-[#111113] text-slate-300 px-2 py-0.5 rounded-md border border-[#222224]"
                       >
                         {comp}
                       </span>
@@ -113,7 +113,7 @@ export const InventoryLookupModule: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex justify-between items-end mt-4 pt-3 border-t border-slate-800">
+              <div className="flex justify-between items-end mt-4 pt-3 border-t border-[#222224]">
                 <div>
                   <span className="text-[10px] text-slate-500 uppercase">Existencias</span>
                   {product.category === 'servicio' ? (

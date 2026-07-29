@@ -28,12 +28,12 @@ function MainLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-blue-500 selection:text-white">
+    <div className="min-h-screen bg-black text-slate-100 flex flex-col font-sans selection:bg-red-600 selection:text-white">
       {/* Top Header & Navigation Bar (Left Sidebar on Desktop, Bottom Bar on Mobile/Tablet) */}
       <Navigation activeTab={activeTab} setActiveTab={setActiveTab} />
 
       {/* Main Content Area */}
-      <main className="flex-1 md:pl-64 p-4 md:p-8 max-w-7xl w-full mx-auto pb-20 md:pb-8">
+      <main className="flex-1 md:pl-64 p-4 md:p-8 max-w-7xl w-full mx-auto pb-20 md:pb-8 bg-black">
         {activeTab === 'reportes' && <ReportsModule />}
         {activeTab === 'inventario-admin' && <InventoryMgmtModule />}
         {activeTab === 'clientes-admin' && <ClientsCreditModule />}

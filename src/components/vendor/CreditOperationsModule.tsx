@@ -75,9 +75,9 @@ export const CreditOperationsModule: React.FC = () => {
   return (
     <div className="space-y-6 pb-12">
       {/* Header */}
-      <div className="bg-slate-900 p-5 rounded-2xl border border-slate-800">
+      <div className="bg-[#111113] p-5 rounded-2xl border border-[#222224]">
         <h2 className="text-xl font-bold text-white flex items-center gap-2">
-          <CreditCard className="w-6 h-6 text-blue-400" />
+          <CreditCard className="w-6 h-6 text-red-500" />
           <span>Módulo Operativo de Créditos y Recepción de Abonos</span>
         </h2>
         <p className="text-xs text-slate-400 mt-1">
@@ -93,7 +93,7 @@ export const CreditOperationsModule: React.FC = () => {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder="Buscar cliente para abonar..."
-          className="w-full pl-10 pr-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+          className="w-full pl-10 pr-4 py-2.5 bg-[#111113] border border-[#222224] rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-red-500"
         />
       </div>
 
@@ -107,7 +107,7 @@ export const CreditOperationsModule: React.FC = () => {
               className={`p-5 rounded-2xl border transition-all ${
                 client.isBlocked
                   ? 'bg-red-950/20 border-red-800/60'
-                  : 'bg-slate-900 border-slate-800'
+                  : 'bg-[#111113] border-[#222224]'
               }`}
             >
               <div className="flex justify-between items-start mb-2">
@@ -136,7 +136,7 @@ export const CreditOperationsModule: React.FC = () => {
               </div>
 
               {/* Action Button */}
-              <div className="pt-3 border-t border-slate-800 flex justify-between items-center mt-3">
+              <div className="pt-3 border-t border-[#222224] flex justify-between items-center mt-3">
                 <p className="text-[11px] text-slate-500">
                   Límite total: ${client.creditLimit.toLocaleString()}
                 </p>
@@ -144,7 +144,7 @@ export const CreditOperationsModule: React.FC = () => {
                 <button
                   disabled={!hasDebt}
                   onClick={() => handleOpenAbonoModal(client)}
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-800 disabled:text-slate-600 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-lg shadow-emerald-600/20"
+                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:bg-[#1A1A1C] disabled:text-slate-600 font-bold text-white rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-lg shadow-emerald-600/20"
                 >
                   <PlusCircle className="w-4 h-4" />
                   <span>Registrar Abono</span>
@@ -156,7 +156,7 @@ export const CreditOperationsModule: React.FC = () => {
       </div>
 
       {/* HISTORIAL RECIENTE DE ABONOS */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+      <div className="bg-[#111113] border border-[#222224] rounded-2xl p-5 space-y-4">
         <h3 className="font-bold text-white text-sm flex items-center gap-2">
           <Receipt className="w-4 h-4 text-emerald-400" />
           <span>Últimos Comprobantes de Abonos Emitidos</span>
@@ -171,7 +171,7 @@ export const CreditOperationsModule: React.FC = () => {
             {creditPayments.map((pay) => (
               <div
                 key={pay.id}
-                className="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-between text-xs"
+                className="p-3 bg-[#0A0A0B] border border-[#222224] rounded-xl flex items-center justify-between text-xs"
               >
                 <div>
                   <div className="flex items-center gap-2 font-bold text-white">
@@ -189,7 +189,7 @@ export const CreditOperationsModule: React.FC = () => {
                   </span>
                   <button
                     onClick={() => setGeneratedAbonoPayment(pay)}
-                    className="p-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg"
+                    className="p-1.5 bg-[#1A1A1C] hover:bg-[#222225] text-slate-300 rounded-lg border border-[#222224]"
                     title="Ver / Imprimir Comprobante"
                   >
                     <Receipt className="w-4 h-4" />
@@ -203,9 +203,9 @@ export const CreditOperationsModule: React.FC = () => {
 
       {/* REGISTER ABONO MODAL */}
       {isAbonoModalOpen && selectedClient && (
-        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
-            <div className="flex justify-between items-center pb-3 border-b border-slate-800">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-[#111113] border border-[#222224] rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+            <div className="flex justify-between items-center pb-3 border-b border-[#222224]">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <PlusCircle className="w-5 h-5 text-emerald-400" />
                 <span>Recepción de Abono de Pago</span>
@@ -218,7 +218,7 @@ export const CreditOperationsModule: React.FC = () => {
               </button>
             </div>
 
-            <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs">
+            <div className="bg-[#0A0A0B] p-3 rounded-xl border border-[#222224] text-xs">
               <p className="font-bold text-white">{selectedClient.name}</p>
               <p className="text-slate-400 text-[11px] mt-0.5">
                 Deuda actual a saldar:{' '}
@@ -236,7 +236,7 @@ export const CreditOperationsModule: React.FC = () => {
                   max={selectedClient.currentDebt}
                   value={abonoAmount}
                   onChange={(e) => setAbonoAmount(Number(e.target.value))}
-                  className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold text-lg"
+                  className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white font-bold text-lg"
                 />
               </div>
 
@@ -259,8 +259,8 @@ export const CreditOperationsModule: React.FC = () => {
                         onClick={() => setAbonoPaymentMethod(m.id)}
                         className={`py-2 px-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1 border transition-all ${
                           isSel
-                            ? 'bg-blue-600 text-white border-blue-500'
-                            : 'bg-slate-950 text-slate-400 border-slate-800'
+                            ? 'bg-red-600 text-white border-red-500 shadow-md shadow-red-600/30'
+                            : 'bg-[#0A0A0B] text-slate-400 border-[#222224]'
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5" />
@@ -278,7 +278,7 @@ export const CreditOperationsModule: React.FC = () => {
                   value={abonoNotes}
                   onChange={(e) => setAbonoNotes(e.target.value)}
                   placeholder="Ej: Pago parcial semanal entregado en mostrador"
-                  className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white"
+                  className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white"
                 />
               </div>
 
@@ -292,7 +292,7 @@ export const CreditOperationsModule: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsAbonoModalOpen(false)}
-                  className="flex-1 py-2.5 bg-slate-800 text-slate-300 font-semibold rounded-xl"
+                  className="flex-1 py-2.5 bg-[#1A1A1C] text-slate-300 font-semibold rounded-xl border border-[#222224]"
                 >
                   Cancelar
                 </button>

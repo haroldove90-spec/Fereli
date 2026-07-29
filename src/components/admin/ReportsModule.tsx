@@ -80,10 +80,10 @@ export const ReportsModule: React.FC = () => {
   return (
     <div className="space-y-6 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-900 p-5 rounded-2xl border border-slate-800">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#111113] p-5 rounded-2xl border border-[#222224]">
         <div>
           <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <TrendingUp className="w-6 h-6 text-blue-400" />
+            <TrendingUp className="w-6 h-6 text-red-500" />
             <span>Módulo de Reportes y Analítica</span>
           </h2>
           <p className="text-xs text-slate-400 mt-1">
@@ -92,14 +92,14 @@ export const ReportsModule: React.FC = () => {
         </div>
 
         {/* Period Selector */}
-        <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <div className="flex bg-[#0A0A0B] p-1 rounded-xl border border-[#222224]">
           {(['diario', 'semanal', 'mensual'] as const).map((p) => (
             <button
               key={p}
               onClick={() => setPeriod(p)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all ${
                 period === p
-                  ? 'bg-blue-600 text-white shadow-md'
+                  ? 'bg-red-600 text-white shadow-md shadow-red-600/30'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -112,7 +112,7 @@ export const ReportsModule: React.FC = () => {
       {/* 1. TABLERO GENERAL (KPi Cards) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Today Sales */}
-        <div className="bg-slate-900 border border-slate-800 p-5 rounded-2xl relative overflow-hidden">
+        <div className="bg-[#111113] border border-[#222224] p-5 rounded-2xl relative overflow-hidden">
           <div className="flex justify-between items-start">
             <div>
               <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">
@@ -133,7 +133,7 @@ export const ReportsModule: React.FC = () => {
         </div>
 
         {/* Total Debts to Collect */}
-        <div className="bg-slate-900 border border-slate-800 p-5 rounded-2xl relative overflow-hidden">
+        <div className="bg-[#111113] border border-[#222224] p-5 rounded-2xl relative overflow-hidden">
           <div className="flex justify-between items-start">
             <div>
               <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">
@@ -153,7 +153,7 @@ export const ReportsModule: React.FC = () => {
         </div>
 
         {/* Low Stock Alert */}
-        <div className="bg-slate-900 border border-slate-800 p-5 rounded-2xl relative overflow-hidden">
+        <div className="bg-[#111113] border border-[#222224] p-5 rounded-2xl relative overflow-hidden">
           <div className="flex justify-between items-start">
             <div>
               <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">
@@ -177,13 +177,13 @@ export const ReportsModule: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
         {/* Desglose de Ingresos por Período */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
-          <div className="flex justify-between items-center pb-3 border-b border-slate-800">
+        <div className="bg-[#111113] border border-[#222224] rounded-2xl p-5 space-y-4">
+          <div className="flex justify-between items-center pb-3 border-b border-[#222224]">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-blue-400" />
+              <Calendar className="w-4 h-4 text-red-400" />
               <span>Desglose Financiero ({period.toUpperCase()})</span>
             </h3>
-            <span className="text-xs font-bold text-blue-400 bg-blue-950/60 px-2.5 py-1 rounded-lg border border-blue-800/40">
+            <span className="text-xs font-bold text-red-400 bg-red-950/60 px-2.5 py-1 rounded-lg border border-red-800/40">
               Total: ${periodTotalIncome.toLocaleString()} MXN
             </span>
           </div>
@@ -197,7 +197,7 @@ export const ReportsModule: React.FC = () => {
               {currentPeriodSalesList.map((sale) => (
                 <div
                   key={sale.id}
-                  className="flex items-center justify-between p-3 bg-slate-950 border border-slate-800/80 rounded-xl text-xs"
+                  className="flex items-center justify-between p-3 bg-[#0A0A0B] border border-[#222224] rounded-xl text-xs"
                 >
                   <div>
                     <div className="flex items-center gap-2 font-bold text-slate-200">
@@ -220,8 +220,8 @@ export const ReportsModule: React.FC = () => {
         </div>
 
         {/* Reporte de Lo Más Vendido */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
-          <div className="flex justify-between items-center pb-3 border-b border-slate-800">
+        <div className="bg-[#111113] border border-[#222224] rounded-2xl p-5 space-y-4">
+          <div className="flex justify-between items-center pb-3 border-b border-[#222224]">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
               <Award className="w-4 h-4 text-amber-400" />
               <span>Lo Más Vendido (Mayor Rotación)</span>
@@ -235,10 +235,10 @@ export const ReportsModule: React.FC = () => {
               {topSellingList.map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between p-3 bg-slate-950 border border-slate-800/80 rounded-xl text-xs"
+                  className="flex items-center justify-between p-3 bg-[#0A0A0B] border border-[#222224] rounded-xl text-xs"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="w-6 h-6 rounded-lg bg-slate-800 text-blue-400 font-bold flex items-center justify-center text-xs">
+                    <span className="w-6 h-6 rounded-lg bg-[#1A1A1C] text-red-400 font-bold flex items-center justify-center text-xs border border-[#222224]">
                       #{idx + 1}
                     </span>
                     <div>
@@ -261,8 +261,8 @@ export const ReportsModule: React.FC = () => {
       </div>
 
       {/* 3. REPORTE DE CARTERA VENCIDA */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 pb-3 border-b border-slate-800">
+      <div className="bg-[#111113] border border-[#222224] rounded-2xl p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 pb-3 border-b border-[#222224]">
           <div>
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
               <UserX className="w-4 h-4 text-red-400" />
@@ -286,7 +286,7 @@ export const ReportsModule: React.FC = () => {
                 className={`p-4 rounded-xl border transition-all ${
                   client.isBlocked
                     ? 'bg-red-950/30 border-red-800/50'
-                    : 'bg-slate-950 border-slate-800/80'
+                    : 'bg-[#0A0A0B] border-[#222224]'
                 }`}
               >
                 <div className="flex justify-between items-start">
@@ -312,7 +312,7 @@ export const ReportsModule: React.FC = () => {
                 </div>
 
                 {/* Progress Bar */}
-                <div className="w-full bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
+                <div className="w-full bg-[#1A1A1C] h-1.5 rounded-full mt-3 overflow-hidden">
                   <div
                     className={`h-full transition-all duration-300 ${
                       client.isBlocked

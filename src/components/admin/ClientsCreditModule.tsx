@@ -117,10 +117,10 @@ export const ClientsCreditModule: React.FC = () => {
   return (
     <div className="space-y-6 pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-900 p-5 rounded-2xl border border-slate-800">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#111113] p-5 rounded-2xl border border-[#222224]">
         <div>
           <h2 className="text-xl font-bold text-white flex items-center gap-2">
-            <Users className="w-6 h-6 text-blue-400" />
+            <Users className="w-6 h-6 text-red-500" />
             <span>Gestión de Créditos y Clientes</span>
           </h2>
           <p className="text-xs text-slate-400 mt-1">
@@ -130,7 +130,7 @@ export const ClientsCreditModule: React.FC = () => {
 
         <button
           onClick={() => handleOpenClientModal()}
-          className="px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl text-xs flex items-center gap-2 transition-all shadow-lg shadow-blue-600/30"
+          className="px-4 py-2.5 bg-red-600 hover:bg-red-500 text-white font-semibold rounded-xl text-xs flex items-center gap-2 transition-all shadow-lg shadow-red-600/30"
         >
           <UserPlus className="w-4 h-4" />
           <span>Alta de Cliente</span>
@@ -145,7 +145,7 @@ export const ClientsCreditModule: React.FC = () => {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder="Buscar por nombre, teléfono o modelo de auto..."
-          className="w-full pl-10 pr-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+          className="w-full pl-10 pr-4 py-2.5 bg-[#111113] border border-[#222224] rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-red-500"
         />
       </div>
 
@@ -159,7 +159,7 @@ export const ClientsCreditModule: React.FC = () => {
               className={`p-5 rounded-2xl border transition-all ${
                 client.isBlocked
                   ? 'bg-red-950/20 border-red-800/60'
-                  : 'bg-slate-900 border-slate-800'
+                  : 'bg-[#111113] border-[#222224]'
               }`}
             >
               <div className="flex justify-between items-start mb-3">
@@ -192,7 +192,7 @@ export const ClientsCreditModule: React.FC = () => {
                   <button
                     onClick={() => handleOpenClientModal(client)}
                     title="Editar Ficha"
-                    className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl transition-colors"
+                    className="p-2 bg-[#1A1A1C] hover:bg-[#222225] text-slate-300 rounded-xl transition-colors border border-[#222224]"
                   >
                     <Edit className="w-4 h-4" />
                   </button>
@@ -200,7 +200,7 @@ export const ClientsCreditModule: React.FC = () => {
               </div>
 
               {/* Credit Metrics Box */}
-              <div className="bg-slate-950 p-3 rounded-xl border border-slate-800/80 grid grid-cols-3 gap-2 text-center text-xs my-3">
+              <div className="bg-[#0A0A0B] p-3 rounded-xl border border-[#222224] grid grid-cols-3 gap-2 text-center text-xs my-3">
                 <div>
                   <p className="text-[10px] text-slate-500 uppercase">Límite</p>
                   <p className="font-bold text-white mt-0.5">${client.creditLimit.toLocaleString()}</p>
@@ -228,10 +228,10 @@ export const ClientsCreditModule: React.FC = () => {
               )}
 
               {/* Actions */}
-              <div className="pt-2 border-t border-slate-800 flex justify-end">
+              <div className="pt-2 border-t border-[#222224] flex justify-end">
                 <button
                   onClick={() => setSelectedClientForStatement(client)}
-                  className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-blue-400 hover:text-white font-semibold rounded-xl text-xs flex items-center gap-1.5 transition-colors"
+                  className="px-3.5 py-2 bg-[#1A1A1C] hover:bg-[#222225] text-red-400 hover:text-white font-semibold rounded-xl text-xs flex items-center gap-1.5 transition-colors border border-[#222224]"
                 >
                   <FileText className="w-4 h-4" />
                   <span>Estado de Cuenta Completo</span>
@@ -244,9 +244,9 @@ export const ClientsCreditModule: React.FC = () => {
 
       {/* CREATE / EDIT CLIENT MODAL */}
       {isClientModalOpen && (
-        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
-            <div className="flex justify-between items-center pb-3 border-b border-slate-800">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-[#111113] border border-[#222224] rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+            <div className="flex justify-between items-center pb-3 border-b border-[#222224]">
               <h3 className="text-base font-bold text-white">
                 {editingClient ? 'Editar Ficha de Cliente' : 'Alta de Nuevo Cliente'}
               </h3>
@@ -267,7 +267,7 @@ export const ClientsCreditModule: React.FC = () => {
                   value={clientForm.name}
                   onChange={(e) => setClientForm({ ...clientForm, name: e.target.value })}
                   placeholder="Ej: Roberto Gómez Estrada"
-                  className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white"
+                  className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white"
                 />
               </div>
 
@@ -280,7 +280,7 @@ export const ClientsCreditModule: React.FC = () => {
                     value={clientForm.phone}
                     onChange={(e) => setClientForm({ ...clientForm, phone: e.target.value })}
                     placeholder="55 1234 5678"
-                    className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white"
+                    className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white"
                   />
                 </div>
                 <div>
@@ -291,7 +291,7 @@ export const ClientsCreditModule: React.FC = () => {
                     min={0}
                     value={clientForm.creditLimit}
                     onChange={(e) => setClientForm({ ...clientForm, creditLimit: Number(e.target.value) })}
-                    className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white font-bold"
+                    className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white font-bold"
                   />
                 </div>
               </div>
@@ -304,7 +304,7 @@ export const ClientsCreditModule: React.FC = () => {
                   value={clientForm.carModel}
                   onChange={(e) => setClientForm({ ...clientForm, carModel: e.target.value })}
                   placeholder="Nissan Versa 2018 (Placas HZX-481)"
-                  className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white"
+                  className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white"
                 />
               </div>
 
@@ -315,7 +315,7 @@ export const ClientsCreditModule: React.FC = () => {
                   value={clientForm.notes}
                   onChange={(e) => setClientForm({ ...clientForm, notes: e.target.value })}
                   placeholder="Historial de pagos, acuerdos particulares, etc."
-                  className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-white"
+                  className="w-full p-2.5 bg-[#0A0A0B] border border-[#222224] rounded-xl text-white"
                 />
               </div>
 
@@ -323,13 +323,13 @@ export const ClientsCreditModule: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsClientModalOpen(false)}
-                  className="flex-1 py-2.5 bg-slate-800 text-slate-300 font-semibold rounded-xl"
+                  className="flex-1 py-2.5 bg-[#1A1A1C] text-slate-300 font-semibold rounded-xl border border-[#222224]"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl shadow-lg shadow-blue-600/30"
+                  className="flex-1 py-2.5 bg-red-600 hover:bg-red-500 text-white font-semibold rounded-xl shadow-lg shadow-red-600/30"
                 >
                   Guardar Ficha
                 </button>
@@ -341,12 +341,12 @@ export const ClientsCreditModule: React.FC = () => {
 
       {/* DETAILED ACCOUNT STATEMENT MODAL */}
       {selectedClientForStatement && (
-        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-2xl p-6 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
-            <div className="flex justify-between items-center pb-3 border-b border-slate-800">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-[#111113] border border-[#222224] rounded-2xl w-full max-w-2xl p-6 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
+            <div className="flex justify-between items-center pb-3 border-b border-[#222224]">
               <div>
                 <h3 className="text-base font-bold text-white flex items-center gap-2">
-                  <FileText className="w-5 h-5 text-blue-400" />
+                  <FileText className="w-5 h-5 text-red-400" />
                   <span>Estado de Cuenta - {selectedClientForStatement.name}</span>
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
@@ -362,7 +362,7 @@ export const ClientsCreditModule: React.FC = () => {
             </div>
 
             {/* Summary Box */}
-            <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 grid grid-cols-3 gap-3 text-center text-xs">
+            <div className="bg-[#0A0A0B] p-4 rounded-xl border border-[#222224] grid grid-cols-3 gap-3 text-center text-xs">
               <div>
                 <p className="text-[10px] text-slate-500 uppercase">Límite Autorizado</p>
                 <p className="text-base font-bold text-white mt-1">
@@ -402,7 +402,7 @@ export const ClientsCreditModule: React.FC = () => {
                 getAccountStatement(selectedClientForStatement.id).map((event, idx) => (
                   <div
                     key={idx}
-                    className="p-3 bg-slate-950 border border-slate-800/80 rounded-xl flex items-center justify-between text-xs"
+                    className="p-3 bg-[#0A0A0B] border border-[#222224] rounded-xl flex items-center justify-between text-xs"
                   >
                     <div>
                       <div className="flex items-center gap-2">
@@ -431,10 +431,10 @@ export const ClientsCreditModule: React.FC = () => {
               )}
             </div>
 
-            <div className="pt-3 border-t border-slate-800 flex justify-end">
+            <div className="pt-3 border-t border-[#222224] flex justify-end">
               <button
                 onClick={() => setSelectedClientForStatement(null)}
-                className="px-4 py-2 bg-slate-800 text-slate-300 font-semibold rounded-xl text-xs"
+                className="px-4 py-2 bg-[#1A1A1C] text-slate-300 font-semibold rounded-xl text-xs border border-[#222224]"
               >
                 Cerrar
               </button>
