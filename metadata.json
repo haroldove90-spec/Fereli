@@ -1,0 +1,6 @@
+{
+  "name": "Servicio Automotriz Fereli",
+  "description": "Dashboard y punto de venta para taller mecánico con gestión de inventario, créditos, arqueo de caja y reportes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
